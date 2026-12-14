@@ -1,0 +1,76 @@
+### To-Do REST API — sample requests
+### Works with the VS Code "REST Client" extension (humao.rest-client).
+### Click "Send Request" above each block.
+
+@baseUrl = http://localhost:3000/api
+# Paste an id returned by the CREATE request here:
+@taskId = REPLACE_WITH_TASK_ID
+
+### Health check
+GET {{baseUrl}}/health
+
+### 1. CREATE a task -> 201 Created
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish CSE 230 assignment",
+  "description": "Build the To-Do REST API and record the walkthrough",
+  "dueDate": "2026-12-20"
+}
+
+### 1b. CREATE without a title -> 400 Bad Request
+POST {{baseUrl}}/tasks
+Content-Type: application/json
+
+{
+  "description": "This has no title"
+}
+
+### 2. READ ALL tasks -> 200 OK
+GET {{baseUrl}}/tasks
+
+### 2b. READ ALL completed tasks -> 200 OK
+GET {{baseUrl}}/tasks?completed=true
+
+### 2c. READ ALL pending tasks -> 200 OK
+GET {{baseUrl}}/tasks?completed=false
+
+### 3. READ ONE task -> 200 OK
+GET {{baseUrl}}/tasks/{{taskId}}
+
+### 3b. READ ONE that does not exist -> 404 Not Found
+GET {{baseUrl}}/tasks/000000000000000000000000
+
+### 4. UPDATE (partial) with PATCH -> 200 OK
+PATCH {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": true
+}
+
+### 4b. UPDATE (full) with PUT -> 200 OK
+PUT {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Finish CSE 230 assignment (revised)",
+  "description": "Report, video and GitHub link",
+  "isCompleted": true,
+  "dueDate": "2026-12-21"
+}
+
+### 4c. UPDATE with invalid data -> 400 Bad Request
+PATCH {{baseUrl}}/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "isCompleted": "yes"
+}
+
+### 5. DELETE a task -> 200 OK
+DELETE {{baseUrl}}/tasks/{{taskId}}
+
+### 5b. DELETE again -> 404 Not Found
+DELETE {{baseUrl}}/tasks/{{taskId}}
