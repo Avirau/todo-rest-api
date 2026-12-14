@@ -17,6 +17,22 @@ if (process.env.NODE_ENV !== 'test') {
   app.use(morgan('dev'));
 }
 
+// API index: lists the available endpoints
+app.get('/', (req, res) => {
+  res.status(200).json({
+    name: 'To-Do REST API',
+    endpoints: {
+      'POST /api/tasks': 'Create a task',
+      'GET /api/tasks': 'List tasks (optional ?completed=true|false)',
+      'GET /api/tasks/:id': 'Get one task',
+      'PUT /api/tasks/:id': 'Replace a task',
+      'PATCH /api/tasks/:id': 'Update some fields of a task',
+      'DELETE /api/tasks/:id': 'Delete a task',
+      'GET /api/health': 'Health check',
+    },
+  });
+});
+
 // Health check
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok' });
