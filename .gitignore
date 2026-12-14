@@ -7,3 +7,4 @@ node_modules/
 .postman/
 .vscode/
 postman/globals/
+postman/collections/
